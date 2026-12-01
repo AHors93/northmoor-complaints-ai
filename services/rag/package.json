@@ -3,6 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    "./search": "./src/domain/search.ts",
+    "./embedder": "./src/domain/embedder.ts",
+    "./postgres": "./src/adapters/postgres.ts",
+    "./local-db": "./scripts/local-db.ts",
+    "./config": "./src/config.ts"
+  },
   "dependencies": {
     "@northmoor/shared": "workspace:*",
     "pdfjs-dist": "6.5.438",
