@@ -18,8 +18,6 @@ export function identitySession(pool: Pool, identityKey: Uint8Array): IdentitySe
         await client.query("SELECT set_config('app.identity', $1, true)", [
           signIdentity(identity, identityKey),
         ]);
-        // Keep scanning the vector index until enough rows pass the access policies.
-        await client.query("SET LOCAL hnsw.iterative_scan = 'strict_order'");
         const result = await use(client);
         await client.query('COMMIT');
         return result;

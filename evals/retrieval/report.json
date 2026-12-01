@@ -21,7 +21,10 @@
       "recall": 1,
       "bestSimilarity": 0.372,
       "bestCoverage": 0.667,
-      "retrieved": ["fee-waiver@2.0", "arrears-handling@2.0"]
+      "retrieved": [
+        "fee-waiver@2.0",
+        "arrears-handling@2.0"
+      ]
     },
     {
       "id": "q02",
@@ -30,7 +33,10 @@
       "recall": 1,
       "bestSimilarity": 0.344,
       "bestCoverage": 0.833,
-      "retrieved": ["fee-waiver@2.0", "arrears-handling@2.0"]
+      "retrieved": [
+        "fee-waiver@2.0",
+        "arrears-handling@2.0"
+      ]
     },
     {
       "id": "q03",
@@ -39,7 +45,11 @@
       "recall": 1,
       "bestSimilarity": 0.181,
       "bestCoverage": 0.5,
-      "retrieved": ["arrears-handling@2.0", "redress-calculation@1.0", "complaint-handling@1.0"]
+      "retrieved": [
+        "arrears-handling@2.0",
+        "redress-calculation@1.0",
+        "complaint-handling@1.0"
+      ]
     },
     {
       "id": "q04",
@@ -62,7 +72,11 @@
       "recall": 1,
       "bestSimilarity": 0.575,
       "bestCoverage": 1,
-      "retrieved": ["arrears-handling@2.0", "redress-calculation@1.0", "credit-file-reporting@1.0"]
+      "retrieved": [
+        "arrears-handling@2.0",
+        "redress-calculation@1.0",
+        "credit-file-reporting@1.0"
+      ]
     },
     {
       "id": "q06",
@@ -71,7 +85,11 @@
       "recall": 1,
       "bestSimilarity": 0.204,
       "bestCoverage": 0.5,
-      "retrieved": ["affordability-checks@1.0", "redress-calculation@1.0", "service-standards@1.0"]
+      "retrieved": [
+        "affordability-checks@1.0",
+        "redress-calculation@1.0",
+        "service-standards@1.0"
+      ]
     },
     {
       "id": "q07",
@@ -95,7 +113,10 @@
       "recall": 1,
       "bestSimilarity": 0.333,
       "bestCoverage": 0.667,
-      "retrieved": ["commission-disclosure@1.0", "redress-calculation@1.0"]
+      "retrieved": [
+        "commission-disclosure@1.0",
+        "redress-calculation@1.0"
+      ]
     },
     {
       "id": "q09",
@@ -132,7 +153,11 @@
       "recall": 1,
       "bestSimilarity": 0.408,
       "bestCoverage": 1,
-      "retrieved": ["credit-file-reporting@1.0", "fee-waiver@2.0", "affordability-checks@1.0"]
+      "retrieved": [
+        "credit-file-reporting@1.0",
+        "fee-waiver@2.0",
+        "affordability-checks@1.0"
+      ]
     },
     {
       "id": "q12",
@@ -155,7 +180,11 @@
       "recall": 1,
       "bestSimilarity": 0.249,
       "bestCoverage": 0.75,
-      "retrieved": ["customer-data@1.0", "redress-calculation@1.0", "affordability-checks@1.0"]
+      "retrieved": [
+        "customer-data@1.0",
+        "redress-calculation@1.0",
+        "affordability-checks@1.0"
+      ]
     },
     {
       "id": "q14",
@@ -164,7 +193,10 @@
       "recall": 1,
       "bestSimilarity": 0.256,
       "bestCoverage": 0.5,
-      "retrieved": ["early-settlement@1.0", "fee-waiver@2.0"]
+      "retrieved": [
+        "early-settlement@1.0",
+        "fee-waiver@2.0"
+      ]
     },
     {
       "id": "q15",

@@ -76,6 +76,8 @@ export async function ingestDataset(
   try {
     const { ingested, skipped } = await ingestPolicies(owner, embedder, join(dataset, 'policies'));
     const reconciliation = await ingestCases(owner, join(dataset, 'complaints_export.csv'));
+    // Fresh statistics, so the planner chooses the same plans as on a database that has been running.
+    await owner.query('ANALYZE rag.documents, rag.chunks, rag.cases');
     return { documents: ingested, skipped, reconciliation };
   } finally {
     await owner.end();

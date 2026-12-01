@@ -29,7 +29,8 @@ CREATE TABLE rag.chunks (
   FOREIGN KEY (doc_id, version) REFERENCES rag.documents (id, version) ON DELETE CASCADE
 );
 CREATE INDEX chunks_tsv ON rag.chunks USING gin (tsv);
-CREATE INDEX chunks_embedding ON rag.chunks USING hnsw (embedding vector_cosine_ops);
+-- No vector index yet: an exact scan of a few hundred chunks is fast, and unlike HNSW it gives the
+-- same answer every time. Add HNSW when the corpus reaches thousands of chunks, and rerun the eval.
 
 -- Complaints from the export. Bodies and responses contain PII: never log them.
 CREATE TABLE rag.cases (
