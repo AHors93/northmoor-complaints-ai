@@ -4,3 +4,5 @@ docs/ARCHITECTURE.md
 docs/BUILD_PLAN.md
 data/generated
 data/raw
+# Written by pnpm eval:retrieval
+evals/retrieval/report.json

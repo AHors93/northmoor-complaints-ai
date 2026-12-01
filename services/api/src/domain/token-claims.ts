@@ -1,8 +1,5 @@
-import { AppError, roleSchema, type Role } from '@northmoor/shared';
-import { z } from 'zod';
+import { AppError, roleSchema, teamSchema, type Role } from '@northmoor/shared';
 import { scopesFor } from './access';
-
-export const teamSchema = z.string().regex(/^[a-z][a-z0-9-]{0,31}$/);
 
 export interface AccessTokenAdditions {
   readonly role: Role;

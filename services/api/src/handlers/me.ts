@@ -1,9 +1,8 @@
-import { AppError, NO_CASE, createLogger } from '@northmoor/shared';
+import { AppError, NO_CASE, createLogger, parseIdentity } from '@northmoor/shared';
 import type {
   APIGatewayProxyEventV2WithJWTAuthorizer,
   APIGatewayProxyStructuredResultV2,
 } from 'aws-lambda';
-import { parseIdentity } from '../domain/identity';
 import { config } from './config';
 
 const json = (statusCode: number, body: object): APIGatewayProxyStructuredResultV2 => ({

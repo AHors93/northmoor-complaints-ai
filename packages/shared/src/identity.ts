@@ -1,6 +1,9 @@
-import { AppError, roleSchema, type Role } from '@northmoor/shared';
 import { z } from 'zod';
-import { teamSchema } from './token-claims';
+import { roleSchema, type Role } from './domain.ts';
+import { AppError } from './errors.ts';
+
+/** A team name: lower case, safe to use in logs and as a database value. */
+export const teamSchema = z.string().regex(/^[a-z][a-z0-9-]{0,31}$/);
 
 export interface Identity {
   readonly userId: string;
