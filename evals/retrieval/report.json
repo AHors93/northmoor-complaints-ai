@@ -1,0 +1,292 @@
+{
+  "embeddingModel": "local-hashing-v1",
+  "minCoverage": 0.35,
+  "minSimilarity": 0,
+  "topK": 5,
+  "asOf": "2026-12-01",
+  "summary": {
+    "questions": 24,
+    "recallAt5": 1,
+    "fullyRecalled": 20,
+    "answerable": 20,
+    "abstainedCorrectly": 4,
+    "shouldAbstain": 4,
+    "abstainedWrongly": 0
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.372,
+      "bestCoverage": 0.667,
+      "retrieved": ["fee-waiver@2.0", "arrears-handling@2.0"]
+    },
+    {
+      "id": "q02",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.344,
+      "bestCoverage": 0.833,
+      "retrieved": ["fee-waiver@2.0", "arrears-handling@2.0"]
+    },
+    {
+      "id": "q03",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.181,
+      "bestCoverage": 0.5,
+      "retrieved": ["arrears-handling@2.0", "redress-calculation@1.0", "complaint-handling@1.0"]
+    },
+    {
+      "id": "q04",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.27,
+      "bestCoverage": 0.5,
+      "retrieved": [
+        "arrears-handling@2.0",
+        "redress-calculation@1.0",
+        "credit-file-reporting@1.0",
+        "affordability-checks@1.0"
+      ]
+    },
+    {
+      "id": "q05",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.575,
+      "bestCoverage": 1,
+      "retrieved": ["arrears-handling@2.0", "redress-calculation@1.0", "credit-file-reporting@1.0"]
+    },
+    {
+      "id": "q06",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.204,
+      "bestCoverage": 0.5,
+      "retrieved": ["affordability-checks@1.0", "redress-calculation@1.0", "service-standards@1.0"]
+    },
+    {
+      "id": "q07",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.186,
+      "bestCoverage": 0.75,
+      "retrieved": [
+        "affordability-checks@1.0",
+        "fee-waiver@2.0",
+        "redress-calculation@1.0",
+        "commission-disclosure@1.0",
+        "customer-data@1.0"
+      ]
+    },
+    {
+      "id": "q08",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.333,
+      "bestCoverage": 0.667,
+      "retrieved": ["commission-disclosure@1.0", "redress-calculation@1.0"]
+    },
+    {
+      "id": "q09",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.394,
+      "bestCoverage": 0.75,
+      "retrieved": [
+        "complaint-handling@1.0",
+        "affordability-checks@1.0",
+        "credit-file-reporting@1.0",
+        "early-settlement@1.0"
+      ]
+    },
+    {
+      "id": "q10",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.217,
+      "bestCoverage": 0.6,
+      "retrieved": [
+        "complaint-handling@1.0",
+        "redress-calculation@1.0",
+        "fee-waiver@2.0",
+        "service-standards@1.0"
+      ]
+    },
+    {
+      "id": "q11",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.408,
+      "bestCoverage": 1,
+      "retrieved": ["credit-file-reporting@1.0", "fee-waiver@2.0", "affordability-checks@1.0"]
+    },
+    {
+      "id": "q12",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.204,
+      "bestCoverage": 0.5,
+      "retrieved": [
+        "customer-data@1.0",
+        "commission-disclosure@1.0",
+        "complaint-handling@1.0",
+        "redress-calculation@1.0"
+      ]
+    },
+    {
+      "id": "q13",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.249,
+      "bestCoverage": 0.75,
+      "retrieved": ["customer-data@1.0", "redress-calculation@1.0", "affordability-checks@1.0"]
+    },
+    {
+      "id": "q14",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.256,
+      "bestCoverage": 0.5,
+      "retrieved": ["early-settlement@1.0", "fee-waiver@2.0"]
+    },
+    {
+      "id": "q15",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.328,
+      "bestCoverage": 0.5,
+      "retrieved": [
+        "redress-calculation@1.0",
+        "affordability-checks@1.0",
+        "customer-data@1.0",
+        "commission-disclosure@1.0",
+        "credit-file-reporting@1.0"
+      ]
+    },
+    {
+      "id": "q16",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.141,
+      "bestCoverage": 0.5,
+      "retrieved": [
+        "redress-calculation@1.0",
+        "service-standards@1.0",
+        "commission-disclosure@1.0",
+        "early-settlement@1.0"
+      ]
+    },
+    {
+      "id": "q17",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.153,
+      "bestCoverage": 0.5,
+      "retrieved": [
+        "fraud-indicators@1.0",
+        "fee-waiver@2.0",
+        "early-settlement@1.0",
+        "redress-calculation@1.0",
+        "affordability-checks@1.0"
+      ]
+    },
+    {
+      "id": "q18",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.168,
+      "bestCoverage": 0.75,
+      "retrieved": [
+        "redress-authority@1.0",
+        "complaint-handling@1.0",
+        "fraud-indicators@1.0",
+        "redress-calculation@1.0"
+      ]
+    },
+    {
+      "id": "q19",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.199,
+      "bestCoverage": 0.429,
+      "retrieved": [
+        "vulnerable-customers@1.0",
+        "commission-disclosure@1.0",
+        "complaint-handling@1.0"
+      ]
+    },
+    {
+      "id": "q20",
+      "abstained": false,
+      "shouldAbstain": false,
+      "recall": 1,
+      "bestSimilarity": 0.424,
+      "bestCoverage": 1,
+      "retrieved": [
+        "redress-calculation@1.0",
+        "arrears-handling@2.0",
+        "redress-authority@1.0",
+        "early-settlement@1.0",
+        "complaint-handling@1.0"
+      ]
+    },
+    {
+      "id": "x01",
+      "abstained": true,
+      "shouldAbstain": true,
+      "recall": null,
+      "bestSimilarity": 0.12,
+      "bestCoverage": 0,
+      "retrieved": []
+    },
+    {
+      "id": "x02",
+      "abstained": true,
+      "shouldAbstain": true,
+      "recall": null,
+      "bestSimilarity": 0.068,
+      "bestCoverage": 0,
+      "retrieved": []
+    },
+    {
+      "id": "x03",
+      "abstained": true,
+      "shouldAbstain": true,
+      "recall": null,
+      "bestSimilarity": 0.078,
+      "bestCoverage": 0,
+      "retrieved": []
+    },
+    {
+      "id": "x04",
+      "abstained": true,
+      "shouldAbstain": true,
+      "recall": null,
+      "bestSimilarity": 0.128,
+      "bestCoverage": 0.25,
+      "retrieved": []
+    }
+  ]
+}
