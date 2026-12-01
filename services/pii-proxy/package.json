@@ -2,5 +2,13 @@
   "name": "@northmoor/pii-proxy",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": {
+    "./titan-embedder": "./src/adapters/titan-embedder.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "3.1172.0",
+    "@northmoor/shared": "workspace:*",
+    "zod": "4.6.7"
+  }
 }
