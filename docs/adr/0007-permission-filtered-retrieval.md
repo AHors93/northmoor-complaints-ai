@@ -33,5 +33,7 @@ to embed with Titan, but only `services/pii-proxy` may call a model.
 - Retrieval numbers from the hashing embedder measure shared vocabulary, so Titan needs its own
   calibration run before it is used.
 - The coverage threshold was tuned on the eval's own four out-of-scope questions.
-- Vector search is an exact scan, with no HNSW index. It is deterministic and fast at this size. An
-  approximate index made CI's eval results differ from local ones, depending on the query plan.
+- Vector search is an exact scan, with no HNSW index: at this size it is fast, and it avoids the
+  approximate index's variation between runs. Add HNSW when the corpus reaches thousands of chunks.
+- Distances and text ranks are rounded to six places before ordering. pgvector's SIMD maths differs
+  in the last bits between x86 (CI) and ARM, which reordered tied results in the eval.

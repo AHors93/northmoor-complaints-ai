@@ -32,8 +32,13 @@ const CURRENT = `
     ORDER BY id, effective_date DESC, version DESC
   )`;
 
+// pgvector's SIMD maths sums in a different order on x86 and ARM, so the last bits of a distance
+// differ by CPU. Rounding to six places makes near-ties fall back to the stable doc id and ordinal
+// order, so the same question ranks the same everywhere.
+const DISTANCE = 'round((c.embedding <=> $2::vector)::numeric, 6)';
+
 const COLUMNS = `c.doc_id, c.version, d.title, c.section, c.ordinal, c.content,
-  (1 - (c.embedding <=> $2::vector))::float8 AS similarity`;
+  (1 - ${DISTANCE})::float8 AS similarity`;
 
 const VECTOR_SQL = `
   WITH ${CURRENT}
@@ -41,7 +46,7 @@ const VECTOR_SQL = `
   FROM rag.chunks c
   JOIN current_docs d ON d.id = c.doc_id AND d.version = c.version
   WHERE c.embedding_model = $3
-  ORDER BY c.embedding <=> $2::vector, c.doc_id, c.ordinal
+  ORDER BY ${DISTANCE}, c.doc_id, c.ordinal
   LIMIT $4`;
 
 // Any word of the question may match: plainto_tsquery ANDs the words, so swap AND for OR.
@@ -53,7 +58,7 @@ const TEXT_SQL = `
   JOIN current_docs d ON d.id = c.doc_id AND d.version = c.version
   CROSS JOIN q
   WHERE c.embedding_model = $3 AND c.tsv @@ q.query
-  ORDER BY ts_rank_cd(c.tsv, q.query) DESC, c.doc_id, c.ordinal
+  ORDER BY round(ts_rank_cd(c.tsv, q.query)::numeric, 6) DESC, c.doc_id, c.ordinal
   LIMIT $4`;
 
 export class PgPolicyStore implements PolicyStore {
