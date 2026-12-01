@@ -1,7 +1,7 @@
 import { appendFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { auditEventSchema, type AuditEvent } from './domain';
-import { AppError } from './errors';
+import { auditEventSchema, type AuditEvent } from './domain.ts';
+import { AppError } from './errors.ts';
 
 export interface AuditClient {
   /** Resolves only once the event is stored. Callers must await it and fail if it rejects. */

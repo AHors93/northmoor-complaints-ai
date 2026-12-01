@@ -19,11 +19,10 @@ export class TitanEmbedder {
   readonly model: string;
   readonly dimensions: number;
   private readonly timeoutMs: number;
+  private readonly client: Pick<BedrockRuntimeClient, 'send'>;
 
-  constructor(
-    private readonly client: Pick<BedrockRuntimeClient, 'send'>,
-    options: TitanEmbedderOptions,
-  ) {
+  constructor(client: Pick<BedrockRuntimeClient, 'send'>, options: TitanEmbedderOptions) {
+    this.client = client;
     this.model = options.modelId;
     this.dimensions = options.dimensions;
     this.timeoutMs = options.timeoutMs ?? 10_000;
