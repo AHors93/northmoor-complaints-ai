@@ -15,3 +15,6 @@ reads an object back before writing, which needs read access to the audit bucket
 **Consequences.** Every mint is a KMS call. Tokens can't be revoked before they expire. Minting doesn't
 check case access: the API handler must do that first. Two events with the same id and different content
 are both kept.
+
+**Update (Phase 4).** Core banking tokens also carry the case's account number, and the verifier
+refuses any other account. See [ADR 0008](0008-core-banking-mcp-server.md).
