@@ -8,3 +8,6 @@ allowBuilds:
   lefthook: false
   # Not needed: its platform binary comes from an optional dependency.
   esbuild: false
+# pdfjs only extracts text here; its canvas renderer is a native binary we don't need.
+ignoredOptionalDependencies:
+  - '@napi-rs/canvas'

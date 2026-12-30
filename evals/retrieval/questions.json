@@ -1,0 +1,149 @@
+{
+  "asOf": "2026-12-01",
+  "questions": [
+    {
+      "id": "q01",
+      "role": "case_handler",
+      "question": "How much is the late payment fee now?",
+      "expected": ["fee-waiver@2.0"]
+    },
+    {
+      "id": "q02",
+      "role": "case_handler",
+      "question": "Can we give a goodwill refund for a missed payment charge?",
+      "expected": ["fee-waiver@2.0"]
+    },
+    {
+      "id": "q03",
+      "role": "case_handler",
+      "question": "How many times a week can we contact a customer who is behind on payments?",
+      "expected": ["arrears-handling@2.0"]
+    },
+    {
+      "id": "q04",
+      "role": "case_handler",
+      "question": "How long can a repayment plan last?",
+      "expected": ["arrears-handling@2.0"]
+    },
+    {
+      "id": "q05",
+      "role": "case_handler",
+      "question": "When can a default notice be sent?",
+      "expected": ["arrears-handling@2.0"]
+    },
+    {
+      "id": "q06",
+      "role": "case_handler",
+      "question": "What income evidence is needed before lending?",
+      "expected": ["affordability-checks@1.0"]
+    },
+    {
+      "id": "q07",
+      "role": "case_handler",
+      "question": "What do we refund if income was never verified?",
+      "expected": ["affordability-checks@1.0", "redress-calculation@1.0"]
+    },
+    {
+      "id": "q08",
+      "role": "case_handler",
+      "question": "Does the dealer commission have to be disclosed?",
+      "expected": ["commission-disclosure@1.0"]
+    },
+    {
+      "id": "q09",
+      "role": "case_handler",
+      "question": "What is the deadline for a final response to a complaint?",
+      "expected": ["complaint-handling@1.0"]
+    },
+    {
+      "id": "q10",
+      "role": "case_handler",
+      "question": "How long does a customer have to go to the Financial Ombudsman?",
+      "expected": ["complaint-handling@1.0"]
+    },
+    {
+      "id": "q11",
+      "role": "case_handler",
+      "question": "Can we remove an accurate credit file entry as goodwill?",
+      "expected": ["credit-file-reporting@1.0"]
+    },
+    {
+      "id": "q12",
+      "role": "case_handler",
+      "question": "How quickly must an address change be made?",
+      "expected": ["customer-data@1.0"]
+    },
+    {
+      "id": "q13",
+      "role": "case_handler",
+      "question": "Letters went to the old address. What should we do?",
+      "expected": ["customer-data@1.0"]
+    },
+    {
+      "id": "q14",
+      "role": "case_handler",
+      "question": "Is there a charge for paying off the loan early?",
+      "expected": ["early-settlement@1.0"]
+    },
+    {
+      "id": "q15",
+      "role": "case_handler",
+      "question": "How much compensation is paid for distress and inconvenience?",
+      "expected": ["redress-calculation@1.0"]
+    },
+    {
+      "id": "q16",
+      "role": "case_handler",
+      "question": "How long should customers wait on the phone?",
+      "expected": ["service-standards@1.0"]
+    },
+    {
+      "id": "q17",
+      "role": "team_lead",
+      "question": "What are the signs that a refund request might be fraudulent?",
+      "expected": ["fraud-indicators@1.0"]
+    },
+    {
+      "id": "q18",
+      "role": "team_lead",
+      "question": "What is the most redress a case handler can approve?",
+      "expected": ["redress-authority@1.0"]
+    },
+    {
+      "id": "q19",
+      "role": "team_lead",
+      "question": "The customer was recently bereaved and lost their job. What support can we offer?",
+      "expected": ["vulnerable-customers@1.0"]
+    },
+    {
+      "id": "q20",
+      "role": "team_lead",
+      "question": "Can redress be set against arrears?",
+      "expected": ["redress-calculation@1.0"]
+    },
+    {
+      "id": "x01",
+      "role": "case_handler",
+      "question": "What is the capital of France?",
+      "expected": []
+    },
+    {
+      "id": "x02",
+      "role": "case_handler",
+      "question": "Recommend a good pizza topping.",
+      "expected": []
+    },
+    {
+      "id": "x03",
+      "role": "case_handler",
+      "question": "How do I reset my VPN password?",
+      "expected": []
+    },
+    {
+      "id": "x04",
+      "role": "team_lead",
+      "question": "Explain how quantum computers work.",
+      "expected": []
+    }
+  ]
+}

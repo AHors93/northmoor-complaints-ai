@@ -12,13 +12,17 @@
     "prepare": "lefthook install",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
     "gen": "node --experimental-strip-types --disable-warning=ExperimentalWarning data/generator/src/cli.ts",
     "gen:sample": "pnpm gen --sample",
     "build:lambdas": "node --experimental-strip-types --disable-warning=ExperimentalWarning services/api/scripts/build.ts",
     "test-users": "node --experimental-strip-types --disable-warning=ExperimentalWarning services/api/scripts/test-users.ts",
     "check:infra": "sh tools/check-infra.sh",
     "db:up": "docker compose up -d --wait",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "db:migrate": "node --experimental-strip-types --disable-warning=ExperimentalWarning services/rag/scripts/migrate.ts",
+    "rag:ingest": "node --experimental-strip-types --disable-warning=ExperimentalWarning services/rag/scripts/ingest.ts",
+    "eval:retrieval": "node --experimental-strip-types --disable-warning=ExperimentalWarning evals/retrieval/run.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

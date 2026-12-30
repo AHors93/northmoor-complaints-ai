@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AppError } from './errors';
+import { AppError } from './errors.ts';
 
 /**
  * Validates environment variables at startup. Error messages name the bad variable and never

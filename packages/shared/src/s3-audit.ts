@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { PutObjectCommand, type S3Client } from '@aws-sdk/client-s3';
-import type { AuditClient } from './audit';
-import { auditEventSchema, type AuditEvent } from './domain';
-import { AppError } from './errors';
+import type { AuditClient } from './audit.ts';
+import { auditEventSchema, type AuditEvent } from './domain.ts';
+import { AppError } from './errors.ts';
 
 const TIMEOUT_MS = 5000;
 const NOT_RETRYABLE = new Set(['AccessDenied', 'NoSuchBucket', 'InvalidRequest']);
