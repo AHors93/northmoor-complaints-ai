@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    "./mint-tool-token": "./src/domain/mint-tool-token.ts"
+  },
   "dependencies": {
     "@aws-sdk/client-kms": "3.1172.0",
     "@northmoor/shared": "workspace:*",

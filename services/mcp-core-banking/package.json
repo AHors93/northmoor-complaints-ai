@@ -2,5 +2,21 @@
   "name": "@northmoor/mcp-core-banking",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": {
+    "./app": "./src/adapters/app.ts",
+    "./dev-tokens": "./scripts/dev-tokens.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@northmoor/shared": "workspace:*",
+    "@northmoor/tool-tokens": "workspace:*",
+    "fast-xml-parser": "5.12.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@northmoor/api": "workspace:*",
+    "@northmoor/mock-core-banking": "workspace:*",
+    "@northmoor/rag": "workspace:*"
+  }
 }
