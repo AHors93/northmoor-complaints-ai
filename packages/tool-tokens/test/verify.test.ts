@@ -1,12 +1,16 @@
 import { generateKeyPairSync, type KeyObject } from 'node:crypto';
 import { SignJWT, UnsecuredJWT } from 'jose';
 import { describe, expect, it } from 'vitest';
-import { ToolTokenVerifier } from '../src';
+import { ToolTokenVerifier, checkAccess, type ToolTokenClaims } from '../src';
 
 const NOW = 1_800_000_000;
 const trusted = generateKeyPairSync('ec', { namedCurve: 'P-256' });
 const other = generateKeyPairSync('ec', { namedCurve: 'P-256' });
-const required = { scope: 'core_banking:read', caseId: 'CASE-A' } as const;
+const required = {
+  scope: 'core_banking:read',
+  caseId: 'CASE-A',
+  accountNumber: '12345678',
+} as const;
 
 const claims = {
   iss: 'northmoor-api',
@@ -14,6 +18,7 @@ const claims = {
   sub: 'user-1',
   scope: 'core_banking:read',
   case_id: 'CASE-A',
+  account_number: '12345678',
   jti: 'token-1',
   iat: NOW,
   exp: NOW + 300,
@@ -57,7 +62,8 @@ describe('tool token verifier', () => {
   });
 
   it('rejects a token with another scope', async () => {
-    await expect(verify(await sign({ scope: 'policy_search:read' }))).rejects.toMatchObject({
+    const policyToken = await sign({ scope: 'policy_search:read', account_number: undefined });
+    await expect(verify(policyToken)).rejects.toMatchObject({
       code: 'TOOL_TOKEN_WRONG_SCOPE',
     });
   });
@@ -66,6 +72,28 @@ describe('tool token verifier', () => {
     await expect(verify(await sign({ case_id: 'CASE-B' }))).rejects.toMatchObject({
       code: 'TOOL_TOKEN_WRONG_CASE',
     });
+  });
+
+  it("rejects a core banking token used for another account on the token's case", async () => {
+    await expect(
+      verifierAt(NOW + 10).verify(await sign(), { ...required, accountNumber: '87654321' }),
+    ).rejects.toMatchObject({ code: 'TOOL_TOKEN_WRONG_ACCOUNT', retryable: false });
+  });
+
+  it('accepts a policy search token, which has no account', async () => {
+    const policyClaims = { ...claims, scope: 'policy_search:read', account_number: undefined };
+    await expect(
+      verifierAt(NOW + 10).verify(await sign(policyClaims), {
+        scope: 'policy_search:read',
+        caseId: 'CASE-A',
+      }),
+    ).resolves.toMatchObject({ scope: 'policy_search:read', case_id: 'CASE-A' });
+  });
+
+  it('authenticates a genuine token without checking what it allows', async () => {
+    await expect(
+      verifierAt(NOW + 10).authenticate(await sign({ case_id: 'CASE-B' })),
+    ).resolves.toMatchObject({ case_id: 'CASE-B' });
   });
 
   it.each([
@@ -78,6 +106,9 @@ describe('tool token verifier', () => {
     ['no expiry', { exp: undefined }],
     ['no subject', { sub: undefined }],
     ['no case', { case_id: undefined }],
+    ['core banking scope but no account', { account_number: undefined }],
+    ['an account number that is not 8 digits', { account_number: '1234' }],
+    ['policy search scope and an account', { scope: 'policy_search:read' }],
     ['an unexpected claim', { role: 'admin' }],
   ])('rejects a token with %s', async (_, overrides) => {
     await expect(verify(await sign(overrides))).rejects.toMatchObject({
@@ -126,5 +157,21 @@ describe('tool token verifier', () => {
     expect(error).toBeInstanceOf(Error);
     expect((error as Error).cause).toBeUndefined();
     expect((error as Error).message).not.toContain('private-subject');
+  });
+});
+
+describe('checking access', () => {
+  const coreBanking = claims as ToolTokenClaims;
+
+  it('allows the exact scope, case and account', () => {
+    expect(() => checkAccess(coreBanking, required)).not.toThrow();
+  });
+
+  it.each([
+    ['another case', { ...required, caseId: 'CASE-B' }, 'TOOL_TOKEN_WRONG_CASE'],
+    ['another account', { ...required, accountNumber: '87654321' }, 'TOOL_TOKEN_WRONG_ACCOUNT'],
+    ['another scope', { scope: 'policy_search:read', caseId: 'CASE-A' }, 'TOOL_TOKEN_WRONG_SCOPE'],
+  ] as const)('refuses %s', (_, access, code) => {
+    expect(() => checkAccess(coreBanking, access)).toThrowError(expect.objectContaining({ code }));
   });
 });

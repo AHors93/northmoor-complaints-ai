@@ -17,5 +17,27 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+  core-banking:
+    # Opt in with `pnpm core-banking:up`. It runs from the repo's source and node_modules, and serves
+    # the full generated dataset, so run `pnpm install` and `pnpm gen` first.
+    profiles: [core-banking]
+    image: node:22.24.0-alpine
+    working_dir: /app
+    command:
+      - node
+      - --experimental-strip-types
+      - --disable-warning=ExperimentalWarning
+      - services/mock-core-banking/src/main.ts
+    environment:
+      CORE_BANKING_HOST: 0.0.0.0
+    ports:
+      - '127.0.0.1:${CORE_BANKING_PORT:-8085}:8085'
+    volumes:
+      - .:/app:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8085/CoreBanking?wsdl']
+      interval: 2s
+      timeout: 3s
+      retries: 15
 volumes:
   pgdata:

@@ -10,16 +10,26 @@ export const TOOL_TOKEN_TYPE = 'tool+jwt';
 export const TOOL_TOKEN_MAX_AGE_SECONDS = 300;
 
 const id = z.string().trim().min(1);
+export const accountNumberSchema = z.string().regex(/^\d{8}$/);
 
-export const toolTokenClaimsSchema = z.strictObject({
+const common = {
   iss: id,
   aud: id,
   /** The user the tool call is made for. */
   sub: id,
-  scope: toolScopeSchema,
   case_id: id,
   jti: id,
   iat: z.int().nonnegative(),
   exp: z.int().nonnegative(),
-});
+};
+
+export const toolTokenClaimsSchema = z.discriminatedUnion('scope', [
+  z.strictObject({
+    ...common,
+    scope: z.literal('core_banking:read'),
+    /** The case's account: the only one this token can read from core banking. */
+    account_number: accountNumberSchema,
+  }),
+  z.strictObject({ ...common, scope: z.literal('policy_search:read') }),
+]);
 export type ToolTokenClaims = z.infer<typeof toolTokenClaimsSchema>;
