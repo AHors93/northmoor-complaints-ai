@@ -4,7 +4,7 @@ import { ToolTokenVerifier } from '@northmoor/tool-tokens';
 import { describe, expect, it } from 'vitest';
 import { KmsTokenSigner } from '../src/adapters/kms-token-signer';
 import { derToJose } from '../src/domain/ecdsa-signature';
-import { mintToolToken } from '../src/domain/mint-tool-token';
+import { mintToolToken, type ToolTokenRequest } from '../src/domain/mint-tool-token';
 
 const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
 const KEY_ID = 'arn:aws:kms:eu-west-2:000000000000:key/test';
@@ -37,7 +37,19 @@ const workingKms = fakeKms((message) => ({
   body: { Signature: sign('sha256', message, privateKey).toString('base64') },
 }));
 
-const mint = (client = workingKms) =>
+const coreBankingRequest = {
+  userId: 'user-1',
+  scope: 'core_banking:read',
+  caseId: 'CASE-A',
+  accountNumber: '12345678',
+} as const;
+const coreBankingAccess = {
+  scope: 'core_banking:read',
+  caseId: 'CASE-A',
+  accountNumber: '12345678',
+} as const;
+
+const mint = (client = workingKms, request: ToolTokenRequest = coreBankingRequest) =>
   mintToolToken(
     {
       signer: new KmsTokenSigner(client, KEY_ID),
@@ -46,7 +58,7 @@ const mint = (client = workingKms) =>
       now: () => NOW,
       newId: () => 'token-1',
     },
-    { userId: 'user-1', scope: 'core_banking:read', caseId: 'CASE-A' },
+    request,
   );
 
 const verifier = new ToolTokenVerifier({
@@ -58,18 +70,31 @@ const verifier = new ToolTokenVerifier({
 
 describe('minting a tool token', () => {
   it('produces a token the verifier accepts', async () => {
-    const claims = await verifier.verify(await mint(), {
-      scope: 'core_banking:read',
-      caseId: 'CASE-A',
-    });
+    const claims = await verifier.verify(await mint(), coreBankingAccess);
     expect(claims).toMatchObject({ sub: 'user-1', jti: 'token-1' });
     expect(claims.exp - claims.iat).toBe(300);
   });
 
   it('produces a token that is rejected for another case', async () => {
     await expect(
-      verifier.verify(await mint(), { scope: 'core_banking:read', caseId: 'CASE-B' }),
+      verifier.verify(await mint(), { ...coreBankingAccess, caseId: 'CASE-B' }),
     ).rejects.toMatchObject({ code: 'TOOL_TOKEN_WRONG_CASE' });
+  });
+
+  it("binds a core banking token to the case's account", async () => {
+    await expect(
+      verifier.verify(await mint(), { ...coreBankingAccess, accountNumber: '87654321' }),
+    ).rejects.toMatchObject({ code: 'TOOL_TOKEN_WRONG_ACCOUNT' });
+  });
+
+  it('mints a policy search token without an account', async () => {
+    const token = await mint(workingKms, {
+      userId: 'user-1',
+      scope: 'policy_search:read',
+      caseId: 'CASE-A',
+    });
+    const claims = await verifier.verify(token, { scope: 'policy_search:read', caseId: 'CASE-A' });
+    expect(claims).not.toHaveProperty('account_number');
   });
 
   it.each([

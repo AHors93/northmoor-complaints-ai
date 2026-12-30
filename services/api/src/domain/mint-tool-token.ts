@@ -3,7 +3,6 @@ import {
   TOOL_TOKEN_MAX_AGE_SECONDS,
   TOOL_TOKEN_TYPE,
   toolTokenClaimsSchema,
-  type ToolScope,
 } from '@northmoor/tool-tokens';
 
 export interface TokenSigner {
@@ -20,13 +19,20 @@ export interface MintOptions {
   readonly newId: () => string;
 }
 
-export interface ToolTokenRequest {
-  readonly userId: string;
-  readonly scope: ToolScope;
-  readonly caseId: string;
-}
+export type ToolTokenRequest =
+  | {
+      readonly userId: string;
+      readonly scope: 'core_banking:read';
+      readonly caseId: string;
+      /** The case's account, looked up by the caller: the only one the token can read. */
+      readonly accountNumber: string;
+    }
+  | { readonly userId: string; readonly scope: 'policy_search:read'; readonly caseId: string };
 
-/** The caller must already have checked that this user may work on this case. */
+/**
+ * The caller must already have checked that this user may work on this case, and for core banking,
+ * that the account is the case's.
+ */
 export async function mintToolToken(
   { signer, issuer, audience, now, newId }: MintOptions,
   request: ToolTokenRequest,
@@ -38,6 +44,7 @@ export async function mintToolToken(
     sub: request.userId,
     scope: request.scope,
     case_id: request.caseId,
+    ...(request.scope === 'core_banking:read' && { account_number: request.accountNumber }),
     jti: newId(),
     iat,
     exp: iat + TOOL_TOKEN_MAX_AGE_SECONDS,

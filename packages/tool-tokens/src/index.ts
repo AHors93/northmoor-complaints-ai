@@ -1,2 +1,2 @@
-export * from './claims';
-export * from './verify';
+export * from './claims.ts';
+export * from './verify.ts';

@@ -6,12 +6,15 @@ import {
   TOOL_TOKEN_MAX_AGE_SECONDS,
   TOOL_TOKEN_TYPE,
   toolTokenClaimsSchema,
-  type ToolScope,
   type ToolTokenClaims,
-} from './claims';
+} from './claims.ts';
 
 export type ToolTokenErrorCode =
-  'TOOL_TOKEN_INVALID' | 'TOOL_TOKEN_EXPIRED' | 'TOOL_TOKEN_WRONG_SCOPE' | 'TOOL_TOKEN_WRONG_CASE';
+  | 'TOOL_TOKEN_INVALID'
+  | 'TOOL_TOKEN_EXPIRED'
+  | 'TOOL_TOKEN_WRONG_SCOPE'
+  | 'TOOL_TOKEN_WRONG_CASE'
+  | 'TOOL_TOKEN_WRONG_ACCOUNT';
 
 export interface ToolTokenVerifierOptions {
   /** Trusted public keys by key id. */
@@ -21,9 +24,25 @@ export interface ToolTokenVerifierOptions {
   readonly now?: () => Date;
 }
 
-export interface RequiredAccess {
-  readonly scope: ToolScope;
-  readonly caseId: string;
+export type RequiredAccess =
+  | {
+      readonly scope: 'core_banking:read';
+      readonly caseId: string;
+      readonly accountNumber: string;
+    }
+  | { readonly scope: 'policy_search:read'; readonly caseId: string };
+
+/** Throws unless the authenticated claims allow exactly this scope, case and account. */
+export function checkAccess(claims: ToolTokenClaims, required: RequiredAccess): void {
+  if (claims.scope !== required.scope) throw denied('TOOL_TOKEN_WRONG_SCOPE');
+  if (claims.case_id !== required.caseId) throw denied('TOOL_TOKEN_WRONG_CASE');
+  if (
+    claims.scope === 'core_banking:read' &&
+    required.scope === 'core_banking:read' &&
+    claims.account_number !== required.accountNumber
+  ) {
+    throw denied('TOOL_TOKEN_WRONG_ACCOUNT');
+  }
 }
 
 export class ToolTokenVerifier {
@@ -33,15 +52,18 @@ export class ToolTokenVerifier {
     this.#options = options;
   }
 
-  /** Resolves only if the token is genuine, current, and for exactly this scope and case. */
+  /** Resolves only if the token is genuine, current, and for exactly this scope, case and account. */
   async verify(token: string, required: RequiredAccess): Promise<ToolTokenClaims> {
-    const claims = await this.#authenticate(token);
-    if (claims.scope !== required.scope) throw denied('TOOL_TOKEN_WRONG_SCOPE');
-    if (claims.case_id !== required.caseId) throw denied('TOOL_TOKEN_WRONG_CASE');
+    const claims = await this.authenticate(token);
+    checkAccess(claims, required);
     return claims;
   }
 
-  async #authenticate(token: string): Promise<ToolTokenClaims> {
+  /**
+   * Resolves if the token is genuine and current, whatever it allows. Call checkAccess before
+   * acting on it.
+   */
+  async authenticate(token: string): Promise<ToolTokenClaims> {
     const { keys, issuer, audience, now = () => new Date() } = this.#options;
     let payload: unknown;
     try {
