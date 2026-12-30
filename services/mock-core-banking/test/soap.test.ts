@@ -45,7 +45,10 @@ describe('reading a request', () => {
   });
 
   it('refuses a DTD, so entities are never expanded', () => {
-    const xml = `<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "aaaaaaaaaa">]>${request('<cb:GetCustomerRequest><cb:AccountNumber>&a;</cb:AccountNumber></cb:GetCustomerRequest>')}`;
+    // Without the check, the entity would expand to a valid account number and the request succeed.
+    const xml = request(
+      '<cb:GetCustomerRequest><cb:AccountNumber>&a;</cb:AccountNumber></cb:GetCustomerRequest>',
+    ).replace('?>', '?><!DOCTYPE x [<!ENTITY a "12345678">]>');
     expect(() => parseRequest(xml)).toThrowError(
       expect.objectContaining({ errorCode: 'INVALID_REQUEST' }),
     );
