@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Northmoor core banking, read-only enquiry service (fictional).
+  SOAP 1.1, document/literal. Dates are YYYYMMDD; amounts are pounds with two decimals, unsigned,
+  with DrCr D (the customer owes more) or C (the customer owes less).
+  Faults carry a FaultDetail with an ErrorCode: RATE_LIMITED, SYSTEM_UNAVAILABLE, ACCOUNT_NOT_FOUND,
+  INVALID_REQUEST or UNKNOWN_OPERATION.
+-->
+<definitions name="CoreBanking"
+  targetNamespace="urn:northmoor:core-banking:v1"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:cb="urn:northmoor:core-banking:v1">
+
+  <types>
+    <xs:schema targetNamespace="urn:northmoor:core-banking:v1" elementFormDefault="qualified">
+      <xs:simpleType name="AccountNumber">
+        <xs:restriction base="xs:string"><xs:pattern value="[0-9]{8}"/></xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="LegacyDate">
+        <xs:restriction base="xs:string"><xs:pattern value="[0-9]{8}"/></xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="Amount">
+        <xs:restriction base="xs:string"><xs:pattern value="[0-9]+\.[0-9]{2}"/></xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="DrCr">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="D"/><xs:enumeration value="C"/>
+        </xs:restriction>
+      </xs:simpleType>
+
+      <xs:complexType name="AccountRequest">
+        <xs:sequence><xs:element name="AccountNumber" type="cb:AccountNumber"/></xs:sequence>
+      </xs:complexType>
+      <xs:element name="GetCustomerRequest" type="cb:AccountRequest"/>
+      <xs:element name="GetAccountSummaryRequest" type="cb:AccountRequest"/>
+      <xs:element name="GetFeeHistoryRequest" type="cb:AccountRequest"/>
+      <xs:element name="GetTransactionsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="AccountNumber" type="cb:AccountNumber"/>
+            <xs:element name="FromDate" type="cb:LegacyDate" minOccurs="0"/>
+            <xs:element name="ToDate" type="cb:LegacyDate" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="GetCustomerResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Customer">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CustomerId" type="xs:string"/>
+                  <xs:element name="FullName" type="xs:string"/>
+                  <xs:element name="BirthDate" type="cb:LegacyDate"/>
+                  <xs:element name="Addr1" type="xs:string"/>
+                  <xs:element name="Addr2" type="xs:string" minOccurs="0"/>
+                  <xs:element name="Town" type="xs:string"/>
+                  <xs:element name="PostCode" type="xs:string"/>
+                  <xs:element name="Email" type="xs:string"/>
+                  <xs:element name="Phone" type="xs:string"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="GetAccountSummaryResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Account">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AccountNumber" type="cb:AccountNumber"/>
+                  <!-- Six digits, no dashes. -->
+                  <xs:element name="SortCode" type="xs:string"/>
+                  <!-- PL personal loan, CF car finance. -->
+                  <xs:element name="ProductCode" type="xs:string"/>
+                  <xs:element name="Balance" type="cb:Amount"/>
+                  <xs:element name="BalanceDrCr" type="cb:DrCr"/>
+                  <xs:element name="ArrearsBalance" type="cb:Amount"/>
+                  <!-- UTD up to date, M1 one missed, M2 two missed, M3 three or more missed. -->
+                  <xs:element name="ArrearsStatusCode" type="xs:string"/>
+                  <xs:element name="OpenDate" type="cb:LegacyDate"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:complexType name="Posting">
+        <xs:sequence>
+          <xs:element name="TxnRef" type="xs:string"/>
+          <xs:element name="PostDate" type="cb:LegacyDate"/>
+          <!-- DRW drawdown, INT interest, PMT payment, MPF missed payment fee. -->
+          <xs:element name="TxnCode" type="xs:string"/>
+          <xs:element name="Amount" type="cb:Amount"/>
+          <xs:element name="DrCr" type="cb:DrCr"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="GetTransactionsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Transactions">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Transaction" type="cb:Posting" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetFeeHistoryResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Fees">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Fee" type="cb:Posting" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="FaultDetail">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ErrorCode" type="xs:string"/>
+            <xs:element name="RetryAfterMs" type="xs:int" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </types>
+
+  <message name="GetCustomerInput"><part name="body" element="cb:GetCustomerRequest"/></message>
+  <message name="GetCustomerOutput"><part name="body" element="cb:GetCustomerResponse"/></message>
+  <message name="GetAccountSummaryInput"><part name="body" element="cb:GetAccountSummaryRequest"/></message>
+  <message name="GetAccountSummaryOutput"><part name="body" element="cb:GetAccountSummaryResponse"/></message>
+  <message name="GetTransactionsInput"><part name="body" element="cb:GetTransactionsRequest"/></message>
+  <message name="GetTransactionsOutput"><part name="body" element="cb:GetTransactionsResponse"/></message>
+  <message name="GetFeeHistoryInput"><part name="body" element="cb:GetFeeHistoryRequest"/></message>
+  <message name="GetFeeHistoryOutput"><part name="body" element="cb:GetFeeHistoryResponse"/></message>
+  <message name="Fault"><part name="detail" element="cb:FaultDetail"/></message>
+
+  <portType name="CoreBankingPort">
+    <operation name="GetCustomer">
+      <input message="cb:GetCustomerInput"/><output message="cb:GetCustomerOutput"/>
+      <fault name="Fault" message="cb:Fault"/>
+    </operation>
+    <operation name="GetAccountSummary">
+      <input message="cb:GetAccountSummaryInput"/><output message="cb:GetAccountSummaryOutput"/>
+      <fault name="Fault" message="cb:Fault"/>
+    </operation>
+    <operation name="GetTransactions">
+      <input message="cb:GetTransactionsInput"/><output message="cb:GetTransactionsOutput"/>
+      <fault name="Fault" message="cb:Fault"/>
+    </operation>
+    <operation name="GetFeeHistory">
+      <input message="cb:GetFeeHistoryInput"/><output message="cb:GetFeeHistoryOutput"/>
+      <fault name="Fault" message="cb:Fault"/>
+    </operation>
+  </portType>
+
+  <binding name="CoreBankingBinding" type="cb:CoreBankingPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetCustomer">
+      <soap:operation soapAction="urn:northmoor:core-banking:v1#GetCustomer"/>
+      <input><soap:body use="literal"/></input><output><soap:body use="literal"/></output>
+      <fault name="Fault"><soap:fault name="Fault" use="literal"/></fault>
+    </operation>
+    <operation name="GetAccountSummary">
+      <soap:operation soapAction="urn:northmoor:core-banking:v1#GetAccountSummary"/>
+      <input><soap:body use="literal"/></input><output><soap:body use="literal"/></output>
+      <fault name="Fault"><soap:fault name="Fault" use="literal"/></fault>
+    </operation>
+    <operation name="GetTransactions">
+      <soap:operation soapAction="urn:northmoor:core-banking:v1#GetTransactions"/>
+      <input><soap:body use="literal"/></input><output><soap:body use="literal"/></output>
+      <fault name="Fault"><soap:fault name="Fault" use="literal"/></fault>
+    </operation>
+    <operation name="GetFeeHistory">
+      <soap:operation soapAction="urn:northmoor:core-banking:v1#GetFeeHistory"/>
+      <input><soap:body use="literal"/></input><output><soap:body use="literal"/></output>
+      <fault name="Fault"><soap:fault name="Fault" use="literal"/></fault>
+    </operation>
+  </binding>
+
+  <service name="CoreBankingService">
+    <port name="CoreBankingPort" binding="cb:CoreBankingBinding">
+      <soap:address location="http://localhost:8085/CoreBanking"/>
+    </port>
+  </service>
+</definitions>

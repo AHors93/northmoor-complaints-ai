@@ -22,7 +22,9 @@
     "db:down": "docker compose down",
     "db:migrate": "node --experimental-strip-types --disable-warning=ExperimentalWarning services/rag/scripts/migrate.ts",
     "rag:ingest": "node --experimental-strip-types --disable-warning=ExperimentalWarning services/rag/scripts/ingest.ts",
-    "eval:retrieval": "node --experimental-strip-types --disable-warning=ExperimentalWarning evals/retrieval/run.ts"
+    "eval:retrieval": "node --experimental-strip-types --disable-warning=ExperimentalWarning evals/retrieval/run.ts",
+    "core-banking:mock": "node --experimental-strip-types --disable-warning=ExperimentalWarning services/mock-core-banking/src/main.ts",
+    "core-banking:up": "docker compose --profile core-banking up -d --wait core-banking"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
