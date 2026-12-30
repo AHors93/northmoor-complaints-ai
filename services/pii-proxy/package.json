@@ -7,7 +7,7 @@
     "./titan-embedder": "./src/adapters/titan-embedder.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-bedrock-runtime": "3.1172.0",
+    "@aws-sdk/client-bedrock-runtime": "3.1196.0",
     "@northmoor/shared": "workspace:*",
     "zod": "4.6.7"
   }
